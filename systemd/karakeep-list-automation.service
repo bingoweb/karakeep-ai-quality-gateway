@@ -1,0 +1,20 @@
+[Unit]
+Description=Convert Karakeep AI list tags into manual list memberships
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/karakeep-list-automation.py
+User=root
+Group=root
+Environment=KARAKEEP_API_BASE=http://127.0.0.1:3000/api/v1
+Environment=KARAKEEP_API_KEY_FILE=/etc/karakeep-list-automation/api-key
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/etc/karakeep-list-automation/api-key
+
+[Install]
+WantedBy=multi-user.target

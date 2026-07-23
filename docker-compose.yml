@@ -1,0 +1,21 @@
+name: karakeep-ai-quality-gateway
+
+services:
+  gateway:
+    build: .
+    container_name: karakeep-ai-gateway
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - karakeep
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+
+networks:
+  karakeep:
+    external: true
+    name: ${KARAKEEP_DOCKER_NETWORK:-karakeep_default}
